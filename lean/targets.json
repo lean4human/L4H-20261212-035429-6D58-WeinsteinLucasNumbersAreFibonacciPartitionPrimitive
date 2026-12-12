@@ -24,6 +24,30 @@
           "value": "对猜想所列的每个卢卡斯数，达到该分拆数的最小正整数，其 Zeckendorf 分拆的下标是否全都同奇偶。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admitted index is two. The partition rule excludes the duplicate initial term at index zero. Singleton Zeckendorf partitions obey the common-parity condition, and a count of one is excluded from primitivity.",
+        "correspondence": {
+          "conclusion": "For each Lucas count specified in the conjecture, its least positive realizing integer exists and has a Zeckendorf partition with all indices of the same parity.",
+          "correspondence": "The shifted natural number Fibonacci function, the finite-set subtype count, the separation and parity predicates, and the attained minimum reproduce the distinctions in the source.",
+          "definitions": "The shifted Fibonacci sequence gives the weights of finite sets of positive indices. The counting function counts the sets with the prescribed sum. A Zeckendorf set has separated indices and is simple when all indices have the same parity.",
+          "hypotheses": "The index is an integer greater than one. The definition of primitivity concerns counts greater than one and compares positive integers attaining the count.",
+          "reviewer": "site-review-3a-qKFAv2eVNEuPOGSQffPZMFwTTbpR2q0LMgI0d8iE",
+          "scope": "The conjecture was proposed by F. V. Weinstein in the cited thirteenth revision. The statement corresponds to the opening sentence of Remark Eight dot Two. The next sentence asks for a specific Farey sum identity.",
+          "source_statement": "The opening sentence of Remark Eight dot Two conjectures that every Lucas number in the indicated index range is primitive for the Fibonacci partition count."
+        },
+        "dependencies": "The target uses the standard natural Fibonacci function, finite sets, sums and finite cardinality in Mathlib. The paper definitions and the uniqueness of the Zeckendorf partition justify the correspondence.",
+        "domains": "The recurrence uses nonnegative indices. Every permitted part has a positive index. The minimum ranges over positive integer solutions. The outer quantified natural indices greater than one match the source range.",
+        "evidence": {
+          "audit_sha256": "a0d335da0ee328ffdad413d4828587949c31c69de4d7023ce6bf2ac2e4556496",
+          "owner_pull_request": 1,
+          "proposal_sha256": "026b3ab06c9e59abf3ef06ac580310889956da8bee7a3712ac1086c9d03b31f7"
+        },
+        "nonvacuity": "The outer domain includes index two and all larger natural indices. Each instance demands an actual witness realizing the given count as well as its minimality and simplicity.",
+        "preparer": "site-publication-6bc705d33a1008c3975a4badb698ccc35a034dc8",
+        "reviewer": "site-review-3a-qKFAv2eVNEuPOGSQffPZMFwTTbpR2q0LMgI0d8iE",
+        "source_sha256": "e52ab684b1a78f8f1df1c1506b7d9e64e7df386a3327fa022956a646bff1d5de",
+        "target_digest": "3ce3fb257afa36c1585a1295560fec9346b009403c41e2595d1103815688e3e3"
+      },
       "source": {
         "authors": [
           "F. V. Weinstein"
@@ -34,7 +58,7 @@
         "revision": "6bc705d33a1008c3975a4badb698ccc35a034dc8",
         "sha256": "e52ab684b1a78f8f1df1c1506b7d9e64e7df386a3327fa022956a646bff1d5de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ce3fb257afa36c1585a1295560fec9346b009403c41e2595d1103815688e3e3"
     }
   }
