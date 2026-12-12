@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use Weinstein’s indexing $f_0=f_1=1$ and $f_{j+2}=f_{j+1}+f_j$ for every integer $j\\ge 0$.",
+      "id": "indexing",
+      "lean_fragment": "let f (j : ℕ) : ℕ := Nat.fib (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $F(n)$ count its partitions into distinct Fibonacci numbers. A partition is a finite set $S$ of positive indices with $\\sum_{j\\in S}f_j=n$.",
+      "id": "distinct-partition-count",
+      "lean_fragment": "let weight (s : Finset ℕ) : ℕ := ∑ j ∈ s, f j\n  let isPartition (n : ℕ) (s : Finset ℕ) : Prop :=\n    (∀ j ∈ s, 1 ≤ j) ∧ weight s = n\n  let partitionCount (n : ℕ) : ℕ := Nat.card {s : Finset ℕ // isPartition n s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Zeckendorf partition of $n$ is the unique such partition in which no two indices are consecutive.",
+      "id": "zeckendorf",
+      "lean_fragment": "let isZeckendorf (n : ℕ) (s : Finset ℕ) : Prop :=\n    isPartition n s ∧ ∀ a ∈ s, ∀ b ∈ s, a < b → a + 2 ≤ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $n$ $f$-simple if all indices in its Zeckendorf partition have the same parity.",
+      "id": "same-parity-simplicity",
+      "lean_fragment": "let isFSimple (n : ℕ) : Prop :=\n    ∃ s : Finset ℕ, isZeckendorf n s ∧ ∀ a ∈ s, ∀ b ∈ s, a % 2 = b % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $k>1$, let $m_F(k)$ be the least positive integer $n$ with $F(n)=k$. The integer $k$ is $F$-primitive if $m_F(k)$ is $f$-simple.",
+      "id": "least-positive-solution",
+      "lean_fragment": "let isFPrimitive (k : ℕ) : Prop :=\n    1 < k ∧ ∃ n : ℕ,\n      0 < n ∧ partitionCount n = k ∧\n      (∀ m : ℕ, 0 < m → partitionCount m = k → n ≤ m) ∧ isFSimple n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $f_i+f_{i+2}$ is $F$-primitive for every integer $i>1$. The numbers $f_i+f_{i+2}$ are Lucas numbers in Weinstein’s indexing.",
+      "id": "lucas-primitivity",
+      "lean_fragment": "∀ i : ℕ, 1 < i → isFPrimitive (f i + f (i + 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6bc705d33a1008c3975a4badb698ccc35a034dc8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes the count of distinct Fibonacci partitions, its least positive realizing integer and the parity condition on that integer’s Zeckendorf indices.",
+      "credit": "F. V. Weinstein proposed this conjecture in the opening sentence of Remark Eight dot Two of the thirteenth arXiv revision of Notes on Fibonacci Partitions, dated May twelfth, twenty eighteen.",
+      "motivation": "The conjecture asks whether the first occurrence of every Lucas count in the specified range has a Zeckendorf partition whose indices all have the same parity.",
+      "statement": "Prove or disprove that $f_i+f_{i+2}$ is $F$-primitive for every integer $i>1$. The numbers $f_i+f_{i+2}$ are Lucas numbers in Weinstein’s indexing.",
+      "title": "Weinstein’s conjecture that Lucas numbers are F-primitive"
+    },
+    "zh": {
+      "contribution": "形式化陈述给出互异斐波那契分拆的计数、达到该计数的最小正整数，以及该整数的 Zeckendorf 分拆下标所满足的奇偶条件。",
+      "credit": "费利克斯·魏因斯坦在二〇一八年五月十二日的《斐波那契分拆札记》预印本第十三版中提出这一猜想，位置是备注八点二的首句。",
+      "motivation": "猜想研究指定范围内的每个卢卡斯数作为斐波那契分拆计数首次出现时，其 Zeckendorf 分拆的下标是否全都具有相同的奇偶性。",
+      "statement": "证明或否证以下猜想。对每个整数 $i>1$，$f_i+f_{i+2}$ 都是 $F$-本原数。按 Weinstein 的下标约定，$f_i+f_{i+2}$ 是卢卡斯数。",
+      "title": "Weinstein 关于卢卡斯数是 F-本原数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035429-6D58-WeinsteinLucasNumbersAreFibonacciPartitionPrimitive",
+  "review_scope": {
+    "boundary_cases": "The first admitted index is two. The partition rule excludes the duplicate initial term at index zero. Singleton Zeckendorf partitions obey the common-parity condition, and a count of one is excluded from primitivity.",
+    "correspondence": {
+      "conclusion": "For each Lucas count specified in the conjecture, its least positive realizing integer exists and has a Zeckendorf partition with all indices of the same parity.",
+      "correspondence": "The shifted natural number Fibonacci function, the finite-set subtype count, the separation and parity predicates, and the attained minimum reproduce the distinctions in the source.",
+      "definitions": "The shifted Fibonacci sequence gives the weights of finite sets of positive indices. The counting function counts the sets with the prescribed sum. A Zeckendorf set has separated indices and is simple when all indices have the same parity.",
+      "hypotheses": "The index is an integer greater than one. The definition of primitivity concerns counts greater than one and compares positive integers attaining the count.",
+      "reviewer": "site-review-3a-qKFAv2eVNEuPOGSQffPZMFwTTbpR2q0LMgI0d8iE",
+      "scope": "The conjecture was proposed by F. V. Weinstein in the cited thirteenth revision. The statement corresponds to the opening sentence of Remark Eight dot Two. The next sentence asks for a specific Farey sum identity.",
+      "source_statement": "The opening sentence of Remark Eight dot Two conjectures that every Lucas number in the indicated index range is primitive for the Fibonacci partition count."
+    },
+    "dependencies": "The target uses the standard natural Fibonacci function, finite sets, sums and finite cardinality in Mathlib. The paper definitions and the uniqueness of the Zeckendorf partition justify the correspondence.",
+    "domains": "The recurrence uses nonnegative indices. Every permitted part has a positive index. The minimum ranges over positive integer solutions. The outer quantified natural indices greater than one match the source range.",
+    "nonvacuity": "The outer domain includes index two and all larger natural indices. Each instance demands an actual witness realizing the given count as well as its minimality and simplicity.",
+    "preparer": "site-publication-6bc705d33a1008c3975a4badb698ccc35a034dc8",
+    "reviewer": "site-review-3a-qKFAv2eVNEuPOGSQffPZMFwTTbpR2q0LMgI0d8iE",
+    "source_sha256": "e52ab684b1a78f8f1df1c1506b7d9e64e7df386a3327fa022956a646bff1d5de",
+    "target_digest": "3ce3fb257afa36c1585a1295560fec9346b009403c41e2595d1103815688e3e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "F. V. Weinstein"
+    ],
+    "locator": "Opening sentence of Remark Eight dot Two. The definition of primitivity is in Definition Eight dot One. The definitions of Zeckendorf partitions and simplicity are in Section Two.",
+    "path": "README.md",
+    "prior_credit": "F. V. Weinstein stated the conjecture in the cited revision.",
+    "revision": "6bc705d33a1008c3975a4badb698ccc35a034dc8",
+    "sha256": "e52ab684b1a78f8f1df1c1506b7d9e64e7df386a3327fa022956a646bff1d5de"
+  },
+  "source_digest": "e52ab684b1a78f8f1df1c1506b7d9e64e7df386a3327fa022956a646bff1d5de",
+  "sources": {
+    "README.md": {
+      "sha256": "e52ab684b1a78f8f1df1c1506b7d9e64e7df386a3327fa022956a646bff1d5de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let f (j : ℕ) : ℕ := Nat.fib (j + 1)\n  let weight (s : Finset ℕ) : ℕ := ∑ j ∈ s, f j\n  let isPartition (n : ℕ) (s : Finset ℕ) : Prop :=\n    (∀ j ∈ s, 1 ≤ j) ∧ weight s = n\n  let partitionCount (n : ℕ) : ℕ := Nat.card {s : Finset ℕ // isPartition n s}\n  let isZeckendorf (n : ℕ) (s : Finset ℕ) : Prop :=\n    isPartition n s ∧ ∀ a ∈ s, ∀ b ∈ s, a < b → a + 2 ≤ b\n  let isFSimple (n : ℕ) : Prop :=\n    ∃ s : Finset ℕ, isZeckendorf n s ∧ ∀ a ∈ s, ∀ b ∈ s, a % 2 = b % 2\n  let isFPrimitive (k : ℕ) : Prop :=\n    1 < k ∧ ∃ n : ℕ,\n      0 < n ∧ partitionCount n = k ∧\n      (∀ m : ℕ, 0 < m → partitionCount m = k → n ≤ m) ∧ isFSimple n\n  ∀ i : ℕ, 1 < i → isFPrimitive (f i + f (i + 2))\n",
+    "state": "preparing",
+    "target_digest": "3ce3fb257afa36c1585a1295560fec9346b009403c41e2595d1103815688e3e3"
+  },
+  "target_id": "proposition"
+}
