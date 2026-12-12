@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero index supplies a base value. The separate positive-index condition restricts which indices may enter a partition.",
+      "clause": "indexing",
+      "conclusion": "The two summands use Weinstein indices and their shift is applied exactly once through the local Fibonacci definition.",
+      "definitions": "The one-place shift from the usual zero-based Fibonacci sequence yields both initial ones and preserves the Fibonacci recurrence.",
+      "dependencies": "The definition uses the standard natural number Fibonacci function from Mathlib and a one-place index shift.",
+      "hypotheses": "The source requires a nonnegative recurrence index. The Lean natural number domain encodes this condition directly.",
+      "nonvacuity": "Indices zero and one both occur in the definition, and their assigned Fibonacci values agree with the two source base cases.",
+      "quantifiers": "The recurrence is asserted at every nonnegative integer index, represented by the natural number argument to the shifted Fibonacci function.",
+      "scope_and_credit": "Section One introduces Weinstein’s Fibonacci indexing. The same convention governs his Lucas conjecture in Remark Eight dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-index guard excludes index zero, where the initial value is repeated. An empty set sums to zero and adds no partitions of a positive integer.",
+      "clause": "distinct-partition-count",
+      "conclusion": "The subtype counts each valid index set exactly once, irrespective of ordering and with all allowable numbers of parts included.",
+      "definitions": "A finite set is equivalent to its unique strictly increasing list. Distinct positive indices have distinct Fibonacci values with Weinstein’s convention.",
+      "dependencies": "The exact finite-set sum uses the shifted Fibonacci convention. The natural cardinality is the ordinary finite cardinality for the bounded subtype.",
+      "hypotheses": "The partition requires each index to be positive and the sum to equal the specified integer. Positivity of the counted integer is enforced by the minimum clause.",
+      "nonvacuity": "A summand in a partition of a fixed positive total is at most that total. Growth of the Fibonacci values bounds the indices, so the subtype counted is finite.",
+      "quantifiers": "For each positive integer being counted, the cardinality ranges over every finite set of valid indices whose sum is that integer.",
+      "scope_and_credit": "Section One defines the partitions and their total count. This meaning of the count is the one used in the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton satisfies the pairwise condition. The source’s uniqueness for positive integers lets the simplicity condition use the unique partition as a witness.",
+      "clause": "zeckendorf",
+      "conclusion": "The predicate picks exactly the index sets that the source calls Zeckendorf partitions. The source records existence and uniqueness for positive integers.",
+      "definitions": "Consecutive ordered indices are excluded by a gap of at least two. In an increasing list the adjacent gaps imply the same lower bound for every ordered pair.",
+      "dependencies": "Definition Two dot Three supplies the gap condition. Definition Two dot Eight and the paragraph after it identify the resulting partition and its uniqueness.",
+      "hypotheses": "The set must first be a Fibonacci partition of the given integer. Separation imposes an additional condition on its indices.",
+      "nonvacuity": "For example, the partition of the integer one by the index one is a positive-instance witness for the definition.",
+      "quantifiers": "The separation condition applies to every ordered pair of distinct members, expressed by universally quantifying two members with the first smaller.",
+      "scope_and_credit": "The target uses Weinstein’s stated partition convention and the Zeckendorf definition for the positive integers relevant to his conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has one parity and satisfies the equality. The empty set cannot partition any of the positive integers tested for primitivity.",
+      "clause": "same-parity-simplicity",
+      "conclusion": "Using existence of a same-parity witness captures simplicity because the relevant Zeckendorf partition is unique.",
+      "definitions": "Equality of residues modulo two expresses the shared parity required of a simple Zeckendorf partition.",
+      "dependencies": "Definitions Two dot Four and Two dot Nine give simplicity. Definition Two dot Eight supplies the Zeckendorf partition used in the witness.",
+      "hypotheses": "The witness must be a Zeckendorf partition of the same integer. The parity condition concerns its indices.",
+      "nonvacuity": "The definition admits both parities and arbitrarily large qualifying indices. It has a valid singleton example at the integer one.",
+      "quantifiers": "There is a Zeckendorf index set for the integer, and the parity equality holds for every pair of indices in that set.",
+      "scope_and_credit": "Weinstein’s simplicity is a property of the Zeckendorf indices of the integer that realizes the partition count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count one and comparison at zero are outside the definition. A count with an empty positive solution set cannot supply the required witness.",
+      "clause": "least-positive-solution",
+      "conclusion": "The comparison puts the witness on the lesser side of the ordering, and the final simplicity condition is attached to that same witness.",
+      "definitions": "The conjunction gives the count bound, exact attained count, global minimality and simplicity of the attaining integer.",
+      "dependencies": "Definition Eight dot One uses minimum in the positive solution set from Section One and invokes the previously defined simplicity.",
+      "hypotheses": "The count is strictly greater than one. Both the minimizing witness and every competing witness must be positive and have the prescribed count.",
+      "nonvacuity": "The existential claim includes actual attainment. It cannot be satisfied by the universal minimum comparison on an empty set alone.",
+      "quantifiers": "The definition quantifies an attained positive count witness and compares it with every positive integer that realizes the same count.",
+      "scope_and_credit": "The clause represents precisely Weinstein’s definition used in the first assertion of Remark Eight dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admitted index is two, so the first count tested is seven. The two excluded natural indices are zero and one.",
+      "clause": "lucas-primitivity",
+      "conclusion": "The Lean proposition asserts primitivity for each of the stated Lucas numbers. A proof of its logical negation would disprove the universal conjecture.",
+      "definitions": "The Lucas number in the source is the sum at indices separated by two. The local primitivity predicate expands to the minimum and parity conditions.",
+      "dependencies": "Section One supplies indexing and the counting function. Section Two supplies simplicity. Definition Eight dot One supplies primitivity.",
+      "hypotheses": "The lower cutoff on the index is strict. The source imposes no primality, parity or upper bound on the Lucas indices under consideration.",
+      "nonvacuity": "The admitted index set is infinite, beginning at two. Each instance requires a positive minimal solution and the stated simplicity property.",
+      "quantifiers": "The implication for every natural index greater than one has the same index range as the corresponding quantification over integers in the manuscript.",
+      "scope_and_credit": "F. V. Weinstein explicitly conjectures this universal claim in the opening sentence of Remark Eight dot Two of the cited thirteenth revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "026b3ab06c9e59abf3ef06ac580310889956da8bee7a3712ac1086c9d03b31f7",
+  "repository": "lean4human/L4H-20261212-035429-6D58-WeinsteinLucasNumbersAreFibonacciPartitionPrimitive",
+  "reviewer_operation": "site-review-3a-qKFAv2eVNEuPOGSQffPZMFwTTbpR2q0LMgI0d8iE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Remark Eight dot Two contains a complete conjecture about the primitivity of an explicitly indexed family. Section One defines the Fibonacci indexing, distinct partitions and counting function. Section Two defines Zeckendorf partitions and simplicity, and Definition Eight dot One defines primitivity through the least positive solution. The frozen proposition captures each of these obligations, including the strict lower index bound and attainment of the minimum. The following sentence introduces a separate Farey sum assertion.",
+  "source_digest": "e52ab684b1a78f8f1df1c1506b7d9e64e7df386a3327fa022956a646bff1d5de",
+  "target_id": "proposition"
+}
